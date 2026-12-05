@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09111b">
+  <title>FireWatch | Giám sát khói và lửa</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-icon">◈</span><span>FIRE<span class="brand-light">WATCH</span><small>GIÁM SÁT AN TOÀN</small></span></div>
+      <div class="top-right"><span class="live-pill"><span class="status-dot"></span> HỆ THỐNG CỤC BỘ</span><span id="clock"></span></div>
+    </header>
+    <main>
+      <div class="heading"><div><p class="eyebrow">BẢNG ĐIỀU KHIỂN</p><h1>Giám sát khói &amp; lửa</h1><p class="subtitle">Phát hiện theo thời gian thực từ camera hoặc kiểm tra ảnh tải lên.</p></div></div>
+      <div class="grid">
+        <section class="card monitor">
+          <div class="card-title"><div><span class="section-icon">▣</span><strong>Khung giám sát</strong></div><span id="source-label" class="muted">Chưa kết nối</span></div>
+          <div class="viewport" id="viewport"><video id="video" autoplay muted playsinline></video><img id="uploaded-image" alt="Ảnh được chọn" hidden><canvas id="overlay"></canvas><div id="empty-state" class="empty-state"><span class="camera-icon">▧</span><strong>Sẵn sàng giám sát</strong><span>Bật camera hoặc chọn một ảnh để bắt đầu</span></div><span class="view-tag" id="view-tag" hidden>CAMERA TRỰC TIẾP</span></div>
+          <div class="monitor-actions"><button id="camera-button" class="primary">Bật camera</button><button id="stop-button" class="secondary" disabled>Dừng giám sát</button><label class="secondary upload-button" for="image-input">Kiểm tra ảnh</label><input id="image-input" type="file" accept="image/jpeg,image/png,image/webp" hidden></div>
+          <div class="demo-strip"><label for="demo-select">VIDEO MẪU</label><select id="demo-select"><option value="fire-demo.webm">Lửa trong lò sưởi</option><option value="fire-basket.webm">Giỏ lửa ban đêm</option><option value="industrial-smoke.webm">Khói đám cháy công nghiệp</option></select><button id="demo-button" class="secondary">Chạy video</button></div>
+        </section>
+        <aside class="side">
+          <section class="card status-card"><div class="card-title"><div><span class="section-icon">◉</span><strong>Trạng thái</strong></div></div><div id="alert-panel" class="alert-panel safe"><span class="alert-symbol" id="alert-symbol">✓</span><div><span id="alert-heading">Chưa phát hiện nguy cơ</span><small id="alert-description">Bắt đầu giám sát để nhận kết quả.</small></div></div><div class="stats"><div><span>KHÓI</span><strong id="smoke-count">0</strong></div><div><span>LỬA</span><strong id="fire-count">0</strong></div><div><span>ĐỘ TRỄ</span><strong id="latency">—</strong></div></div></section>
+          <section class="card settings-card"><div class="card-title"><div><span class="section-icon">⚙</span><strong>Cài đặt cảnh báo</strong></div></div><label class="setting-line" for="confidence"><span>Ngưỡng tin cậy</span><strong id="confidence-value">40%</strong></label><input id="confidence" type="range" min="10" max="95" value="40"><p class="hint">Chỉ hiển thị phát hiện đạt ngưỡng này.</p><label class="toggle-line"><span><strong>Âm thanh cảnh báo</strong><small>Phát âm khi thấy khói hoặc lửa</small></span><input id="sound-toggle" type="checkbox" checked><span class="switch"></span></label></section>
+          <section class="card events-card"><div class="card-title"><div><span class="section-icon">≡</span><strong>Nhật ký phiên</strong></div><button id="clear-log" class="text-button">Xóa</button></div><ul id="event-list"><li class="no-events">Chưa có sự kiện trong phiên này.</li></ul></section>
+        </aside>
+      </div>
+      <p class="footnote">Nguồn video: <a href="https://commons.wikimedia.org/wiki/File:ABOedit2015-Video-Fire.webm" target="_blank" rel="noopener">lò sưởi (BrillLyle, CC0)</a>, <a href="https://commons.wikimedia.org/wiki/File:Fire_basket_in_Brastad_-_mute.webm" target="_blank" rel="noopener">giỏ lửa (W.carter, CC BY-SA 4.0)</a>, <a href="https://commons.wikimedia.org/wiki/File:Fire_at_the_Moscow_Oil_Refinery_on_June_18,_2026_(video_20260618_132816).webm" target="_blank" rel="noopener">khói công nghiệp (Rotafinus, CC0)</a>. Cảnh báo chỉ hoạt động khi trang web đang mở và camera hoặc video đang chạy. Hãy kiểm chứng bằng thực tế trước khi dùng trong môi trường cần bảo vệ an toàn.</p>
+    </main>
+  </div>
+  <script src="/app.js" defer></script>
+</body>
+</html>
